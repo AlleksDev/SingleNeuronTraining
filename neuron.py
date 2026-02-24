@@ -71,17 +71,18 @@ class Neuron:
     
 
     def compute_error(self, y_real, y_computed):
-
-        return y_real - y_computed
+        # Error como y_computed - y_real para que delta_w = -lr * error funcione
+        return y_computed - y_real
     
     def update_weights(self, xi, error, lr):
-        update = lr * error
+        # delta_w = -lambda * error * xi^T
+        delta_w = -lr * error * xi.T
         
         # Update feature weights
-        self.w_[1:, 0] = self.w_[1:, 0] + update * xi.T
+        self.w_[1:, 0] = self.w_[1:, 0] + delta_w
         
         # Update bias
-        self.w_[0, 0] = self.w_[0, 0] + update
+        self.w_[0, 0] = self.w_[0, 0] + (-lr * error)
     
     def save_weight_state(self):
         self.weight_history_.append(self.w_.copy())
@@ -117,11 +118,9 @@ class Neuron:
         return self
 
     def get_weights(self):
-        """Return current weight matrix."""
         return self.w_
     
     def get_initial_weights(self):
-        """Return initial weight matrix."""
         return self.w_initial_
     
     def get_weight_norm(self):

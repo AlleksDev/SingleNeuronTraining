@@ -17,7 +17,6 @@ def main():
     
     data = load_dataset(dataset_path)
     
-    print("=" * 60)
     print("ARTIFICIAL NEURON - PERCEPTRON TRAINING")
     print("=" * 60)
     print(f"\nDataset: {dataset_path}")
@@ -25,9 +24,9 @@ def main():
     print(data)
     print()
     
-    N_ITER = 1000
-    LAMBDA_VALUES = [1, 0.5, 0.1, 0.01, 1e-6]
-    RANDOM_STATE = 42
+    N_ITER = 150
+    LAMBDA_VALUES = [1, 15, 0.1, 0.01, 1e-6]
+    RANDOM_STATE = 60
     
     error_results = {}       # {lambda: error_history}
     trained_neurons = {}     # {lambda: Neuron}

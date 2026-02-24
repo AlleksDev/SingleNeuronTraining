@@ -9,20 +9,7 @@ import os
 
 
 def plot_error_evolution(results, save=False, output_path=None, show=True):
-    """
-    Generate a plot of error evolution across epochs for multiple lambda values.
     
-    Parameters:
-    -----------
-    results : dict
-        Dictionary {lambda_value: error_history_list}.
-    save : bool
-        If True, save the plot to a file.
-    output_path : str
-        Path where to save the plot.
-    show : bool
-        If True, display the plot interactively.
-    """
     colors = plt.cm.tab10(np.linspace(0, 1, len(results)))
     
     plt.figure(figsize=(12, 7))
