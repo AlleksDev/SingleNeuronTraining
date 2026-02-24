@@ -25,8 +25,8 @@ def main():
     print()
     
     N_ITER = 150
-    LAMBDA_VALUES = [1, 15, 0.1, 0.01, 1e-6]
-    RANDOM_STATE = 60
+    LAMBDA_VALUES = [1, 55, 0.1, 0.01, 1e-6]
+    RANDOM_STATE = None  # None para variar entre ejecuciones, o un número fijo para reproducibilidad
     
     error_results = {}       # {lambda: error_history}
     trained_neurons = {}     # {lambda: Neuron}

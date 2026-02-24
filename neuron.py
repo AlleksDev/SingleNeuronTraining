@@ -1,11 +1,3 @@
-"""
-Artificial Neuron with Perceptron Training
-Uses numpy.matrix and numpy.linalg for all matrix operations.
-
-Author: [Your name]
-Date: 2026
-"""
-
 import numpy as np
 from numpy import linalg as la
 
@@ -36,6 +28,29 @@ class Neuron:
         
         return self
     
+    def normalize_data(self):
+        """
+        Normaliza las features (X_) al rango [0, 1] usando Min-Max scaling.
+        Fórmula: x_n = (x_i - x_min) / (x_max - x_min)
+        
+        Nota: Llamar DESPUÉS de load_data() y ANTES de train_perceptron().
+        """
+        if self.X_ is None:
+            raise ValueError("Must load data before normalizing.")
+        
+        X_array = np.asarray(self.X_)
+        x_min = X_array.min(axis=0)
+        x_max = X_array.max(axis=0)
+        
+        # Evitar división por cero si x_max == x_min
+        range_vals = x_max - x_min
+        range_vals[range_vals == 0] = 1
+        
+        X_normalized = (X_array - x_min) / range_vals
+        self.X_ = np.matrix(X_normalized)
+        
+        return self
+    
     def initialize_weights(self):
         if self.random_state is not None:
             np.random.seed(self.random_state)
@@ -61,13 +76,42 @@ class Neuron:
         z = xi @ self.w_[1:, 0] + self.w_[0, 0]
         return float(np.asarray(z).flatten()[0])
     
-    def activation_function(self, z):
+    def _activation_function(self, z):
+        """
+        Función de activación. Modifica SOLO este método para cambiar el comportamiento.
+        
+        OPCIONES DISPONIBLES (descomenta la que necesites):
+        
+        # ESCALÓN (Step) - Actual - Para clasificación binaria
+        return 1 if z >= 0.0 else 0
+        
+        # LINEAL (Identidad) - Para regresión
+        # return z
+        
+        # ReLU (Rectified Linear Unit) - Popular en redes profundas
+        # return max(0, z)
+        
+        # SIGMOIDE (Función S) - Salida entre 0 y 1
+        # return 1 / (1 + np.exp(-z))
+        
+        # TANH (Tangente hiperbólica) - Salida entre -1 y 1
+        # return np.tanh(z)
+        
+        # GAUSSIANA - Campana centrada en 0
+        # return np.exp(-z**2)
+        
+        # SOFTPLUS - Versión suave de ReLU
+        # return np.log(1 + np.exp(z))
+        
+        # LEAKY ReLU - ReLU con pendiente pequeña para negativos
+        # return z if z >= 0 else 0.01 * z
+        """
+        # Escalón (Step) - Función actual
         return 1 if z >= 0.0 else 0
     
     def compute_output(self, xi):
-
         z = self.compute_net_input(xi)
-        return self.activation_function(z)
+        return self._activation_function(z)
     
 
     def compute_error(self, y_real, y_computed):
